@@ -16,7 +16,11 @@ def get_files_info(working_directory: str, directory: str = ".") -> str:
             print(f'Error: Cannot list "{directory}" as it is outside the permitted working directory')
             return
         else:
-            print(f'Success: "{directory}" is within the working directory')
+            #print(f'Success: "{directory}" is within the working directory')
+            print(f'Result for "{directory}" directory')
+            for item in os.listdir(target_dir):
+                item_path = os.path.join(target_dir, item)
+                print(f"- {item}: file_size={os.path.getsize(item_path)}, is_dir={os.path.isdir(item_path)}")
             return
     except:
         raise ValueError("Error: some error occured.")
