@@ -27,6 +27,8 @@ response = client.chat.completions.create(
     messages=messages
 )
 
+CONTENT = response.choices[0].message.content
+
 if args.verbose:
     print(f"User prompt: {args.user_prompt}")
     print(f"Prompt tokens: {response.usage.prompt_tokens}")
