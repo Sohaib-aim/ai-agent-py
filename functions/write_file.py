@@ -24,3 +24,24 @@ def write_file(working_directory: str, file_path: str, content: str)->str:
             return
     except:
         raise Exception("Error: some error occured.")
+
+schema_write_file = {
+  "type": "function",
+  "function": {
+    "name": "write_file",
+    "description": "write to a file located within the permitted working directory and return its output. Optionally provide command-line arguments to the script.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "file_path": {
+          "type": "string",
+          "description": "The relative path to the file to write to."
+        },
+        "content": {
+          "type": "string",
+          "description": "content which will be written to file"
+        }
+      }
+    }
+  }
+}
