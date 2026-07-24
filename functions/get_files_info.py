@@ -21,7 +21,7 @@ def get_files_info(working_directory: str, directory: str = ".") -> str:
             for item in os.listdir(target_dir):
                 item_path = os.path.join(target_dir, item)
                 print(f"- {item}: file_size={os.path.getsize(item_path)}, is_dir={os.path.isdir(item_path)}")
-            return
+            return item
     except:
         raise ValueError("Error: some error occured.")
 

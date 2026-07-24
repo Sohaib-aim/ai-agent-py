@@ -9,19 +9,16 @@ def write_file(working_directory: str, file_path: str, content: str)->str:
         valid_target_dir = os.path.commonpath([absolute_path, target_dir]) == absolute_path
 
         if not(valid_target_dir):
-            print(f'Error: Cannot write to "{file_path}" as it is outside the permitted working directory')
-            return
+            return f'Error: Cannot write to "{file_path}" as it is outside the permitted working directory'
         
         if os.path.isdir(target_dir):
-            print(f'Error: Cannot write to "{file_path}" as it is a directory')
-            return
+            return f'Error: Cannot write to "{file_path}" as it is a directory'
 
         os.makedirs(os.path.dirname(target_dir), exist_ok=True)
 
         with open(target_dir, 'w') as file:
             file.write(content)
-            print(f'Successfully wrote to "{file_path}" ({len(content)} characters written)')
-            return
+            return f'Successfully wrote to "{file_path}" ({len(content)} characters written)'
     except:
         raise Exception("Error: some error occured.")
 
